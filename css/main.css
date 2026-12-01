@@ -197,3 +197,27 @@ p{color:var(--slate)}
 }
 @media(max-width:430px){.differential-image.materials-gallery{height:230px}.math-announcement-copy strong{font-size:22px}}
 @media(max-width:360px){.math-announcement-icon{width:50px;height:50px}.math-announcement-copy strong{font-size:19px}}
+
+
+/* v12 — Footer visível, independente dos efeitos de entrada */
+.site-footer {
+  background: #102b45;
+  border-top: 3px solid #f39a0a;
+}
+.site-footer .footer-inner {
+  min-height: 112px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.site-footer .footer-inner small {
+  color: #dce6ef;
+}
+/* Evita desaparecimento do rodapé em cache ou navegadores com IntersectionObserver instável. */
+.site-footer .footer-inner > * {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+@media (max-width:700px) {
+  .site-footer .footer-inner { min-height: 120px; padding-top: 24px; padding-bottom: 24px; }
+}

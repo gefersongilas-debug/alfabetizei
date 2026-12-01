@@ -159,8 +159,7 @@
       '.units-section .section-heading > *, .units-carousel, .units-section .carousel-dots',
       '.faq-section .section-heading > *, .faq-list > *',
       '.authority-image, .authority-copy > *',
-      '.contact-copy > *, .form-card',
-      '.footer-inner > *'
+      '.contact-copy > *, .form-card'
     ];
     const revealObserver=new IntersectionObserver(entries=>{
       for(const entry of entries){
