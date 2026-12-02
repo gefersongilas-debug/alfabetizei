@@ -37,23 +37,6 @@
 .exp-cycle-copy p{font-size:14px;line-height:1.72;margin:0}
 .exp-cycle-images{display:flex;flex-direction:column;gap:18px}
 .exp-cycle-images img{flex:1;min-height:0;max-height:270px;width:100%;object-fit:contain;background:#fff;border-radius:20px;border:1px solid #e8edf0;padding:10px}
-.exp-responsibility{background:#fffdf8}
-.exp-responsibility-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.exp-responsibility-card{background:#fff;border:1px solid #f0e2d0;border-radius:24px;padding:29px 30px}
-.exp-column-icon{display:flex;align-items:center;justify-content:center;background:#e9f5e9;color:#3e9b43;width:38px;height:38px;border-radius:12px;font-weight:900;font-size:22px;margin-bottom:14px}
-.exp-responsibility-card:nth-child(2) .exp-column-icon{background:#fff1df;color:var(--orange)}
-.exp-responsibility-card h3{font-size:24px;margin-bottom:25px}
-.exp-check-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px}
-.exp-check-list li{position:relative;padding-left:30px;font-size:14px;color:var(--slate);line-height:1.55}
-.exp-check-list li:before{content:"✓";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:100%;background:#e6f5e7;color:#38974e;font-weight:900;text-align:center;line-height:20px;font-size:12px}
-.exp-nonfit{background:#17334d;color:white;border-radius:24px;padding:29px 32px;margin-top:20px}
-.exp-nonfit h3{color:#fff;font-size:22px;margin-bottom:20px}
-.exp-nonfit .exp-check-list{display:grid;grid-template-columns:1fr 1fr;gap:13px 27px}
-.exp-nonfit .exp-check-list li{color:#e5ecf3}
-.exp-nonfit .exp-check-list li:before{content:"!";background:#ffffff1c;color:#ffc36d}
-.exp-location{display:flex;align-items:center;gap:20px;background:#fff0d5;border:1px solid #f7dca7;border-radius:20px;padding:22px 27px;margin-top:20px}
-.exp-location svg{width:32px;height:32px;flex:none;color:var(--orange)}
-.exp-location h3{font-size:18px;margin:0 0 5px}.exp-location p{margin:0;font-size:15px;line-height:1.5}
 .exp-finance{background:#fff}
 .exp-finance-copy{background:#fffaf2;border:1px solid #f2e0c3;border-radius:24px;padding:29px 32px}
 .exp-finance-copy>p{font-size:15px;line-height:1.8;margin-bottom:26px;color:#536a7a}
@@ -62,50 +45,11 @@
 .exp-highlights strong{color:var(--navy)}
 .exp-simulator{background:linear-gradient(180deg,#fff7e9,#ffefcc)}
 .exp-simulator .section-heading{margin-bottom:33px}
-.sim-disclaimer{font-size:13px;color:#80570f;border:1px solid #efce89;background:#fff9ec;border-radius:15px;padding:16px 21px;margin-bottom:23px;line-height:1.65}
-.sim-layout{display:grid;grid-template-columns:1.13fr .87fr;gap:23px;align-items:start}
-.sim-form-card{background:#fff;border-radius:25px;padding:27px 28px;border:1px solid #efdac0;box-shadow:0 8px 35px #ac6c1510}
-.sim-form-card h3,.sim-results h3{font-size:22px;margin:0 0 22px}
-.sim-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .sim-field{display:flex;flex-direction:column;gap:7px;min-width:0;font-weight:800;font-size:12px;color:var(--navy)}
 .sim-field input{width:100%;height:46px;min-width:0;padding:8px 14px;border-radius:12px;border:1px solid #ead8bf;background:#fffdfa;color:var(--navy);font-size:15px;font-weight:700;transition:border-color .2s}
 .sim-field input:focus{border-color:var(--orange);outline:2px solid #f39a0a44;outline-offset:1px}
-.sim-field small{font-size:10px;font-weight:400;color:#82919d;line-height:1.45}
-.sim-actions{display:flex;gap:15px;align-items:center;margin-top:23px;flex-wrap:wrap}
-.sim-reset{font-size:12px;border:0;background:none;color:#526e81;text-decoration:underline;text-underline-offset:3px;padding:8px}
-.sim-results{background:var(--navy-2);color:white;border-radius:25px;padding:28px;position:sticky;top:24px}
-.sim-results-title{display:flex;gap:15px;align-items:flex-start;justify-content:space-between}
-.sim-results-title h3{color:white}.sim-results-title span{color:#ffc779;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-.sim-result-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid #ffffff20}
-.sim-result-row span{color:#c6d4df;font-size:13px}.sim-result-row strong{font-size:18px;color:white;white-space:nowrap}
-.sim-result-primary{margin-top:13px;background:#ffffff0e;border-radius:15px;padding:19px;margin-inline:-8px;border:1px solid #ffffff20}
-.sim-result-primary strong{font-size:clamp(20px,2vw,30px);color:#ffc366}
-.sim-small-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:21px}
-.sim-small-results>div{background:#ffffff0b;border-radius:13px;padding:17px 14px;min-width:0}
-.sim-small-results span{display:block;min-height:38px;font-size:11px;color:#c6d4df;line-height:1.4;margin-bottom:9px}
-.sim-small-results strong{font-size:16px;line-height:1.4;overflow-wrap:anywhere}
-.sim-legal{font-size:11px;line-height:1.65;color:#c0cfda;margin:20px 0 17px}
-.sim-cta{width:100%;box-shadow:none}
-.exp-qualification{background:#fffaf0}
-.qualification-shell{max-width:930px;margin:auto;background:#fffdf9;border:1px solid #f0dfc7;border-radius:27px;padding:48px 54px;box-shadow:0 14px 35px #aa7b270b}
-.qualification-shell .section-heading{margin-bottom:23px}
-.qualification-instruction{text-align:center;font-weight:800;font-size:15px;color:var(--navy);margin:0 0 24px}
-.qualification-list{display:grid;gap:11px}
-.qualification-item{display:flex;align-items:center;gap:15px;position:relative;padding:17px 20px;min-height:65px;cursor:pointer;border-radius:15px;border:1px solid #ebdfd0;background:#fff;font-size:14px;color:#435c6f;line-height:1.5}
-.qualification-item input{position:absolute;width:24px;height:24px;left:19px;top:50%;transform:translateY(-50%);opacity:0;cursor:pointer}
-.qualification-box{width:25px;height:25px;flex:none;border:2px solid #bac9d3;border-radius:7px;display:flex;align-items:center;justify-content:center;background:#fff;transition:background .15s,border-color .15s}
-.qualification-item input:checked + .qualification-box{background:var(--orange);border-color:var(--orange)}
-.qualification-item input:checked + .qualification-box:after{content:'✓';font-size:17px;font-weight:900;line-height:1;color:white}
-.qualification-item input:focus-visible ~ span:last-child{outline:2px solid #72c5fa;outline-offset:3px}
-.qualification-item:has(input:checked){border-color:#f4c67e;background:#fff9ee}
-.qualification-closing{text-align:center;font-size:14px;line-height:1.7;margin:22px 0}
-.qualification-action{text-align:center}
-#qualification-continue{min-height:52px;max-width:100%;font-size:13px;padding:13px 28px}
-#qualification-continue:disabled{background:#d5d8d9;color:#526373;cursor:not-allowed;box-shadow:none;transform:none}
-#qualification-count{font-size:12px;line-height:1.5;margin:10px 0 0;color:#7e8d9a}
 @media(max-width:1050px){
   .exp-journey-head{gap:30px}.journey-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sim-layout{grid-template-columns:1fr}.sim-results{position:static}
 }
 @media(max-width:700px){
   .exp-section.section-space{padding-block:78px}
@@ -123,22 +67,82 @@
   .exp-metrics .number-card .exp-metric-number{font-size:26px}
   .exp-cycle-content,.exp-responsibility-grid{grid-template-columns:1fr;gap:17px}
   .exp-cycle-images{flex-direction:row}.exp-cycle-images img{width:calc(50% - 9px);max-height:250px}
-  .exp-nonfit .exp-check-list{grid-template-columns:1fr}
   .exp-finance-copy,.exp-nonfit,.exp-responsibility-card{padding:23px 22px}
-  .sim-input-grid{grid-template-columns:1fr}
-  .sim-results,.sim-form-card{padding:24px 20px}
-  .qualification-shell{padding:27px 20px}
-  .qualification-item{padding:16px 14px;gap:12px}
-  .qualification-item input{left:13px}
-  #qualification-continue{width:100%}
 }
 @media(max-width:370px){
  .exp-section.section-space{padding-block:63px}
  .exp-cycle-images{flex-direction:column}.exp-cycle-images img{width:100%;max-height:220px}
- .sim-small-results{grid-template-columns:1fr}
- .sim-results{padding:22px 16px}
- .sim-result-row strong{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
   .exp-section *{animation:none!important;transition:none!important}
 }
+
+/* Última revisão: atributos em três imagens, sem perder a identidade original. */
+.exp-photo-trio{aspect-ratio:1.65/1;display:grid;grid-template-columns:1.3fr .8fr;grid-template-rows:1fr 1fr;gap:8px;background:#fff8e7;padding:8px}
+.exp-photo-trio img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:15px;min-height:0}
+.exp-photo-trio .exp-photo-featured{grid-row:1/3;object-position:center}
+.exp-photo-trio img:nth-child(2),.exp-photo-trio img:nth-child(3){object-fit:contain;background:#fffdf7;padding:4px}
+/* Mini tabela de faturamento: duas entradas, uma operação matemática. */
+.exp-simulator-lite{background:linear-gradient(180deg,#fff8ed,#fff0d4)}
+.exp-simulator-lite .section-heading{max-width:820px;margin:0 auto 30px}
+.sim-quick-card{max-width:1020px;margin:auto;background:#fff;border:1px solid #ecd9c1;border-radius:26px;overflow:hidden;box-shadow:0 16px 50px rgba(100,70,18,.08)}
+.sim-quick-form{padding:30px 34px 18px}
+.sim-quick-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sim-quick-fields .sim-field input{height:54px;font-size:18px}
+.sim-quick-presets{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px}
+.sim-quick-presets button{background:#fff7e9;color:var(--navy);border:1px solid #efd4a9;border-radius:999px;font-weight:800;font-size:12px;padding:10px 17px;min-height:40px;cursor:pointer;transition:background .2s,border-color .2s}
+.sim-quick-presets button.is-active{background:var(--orange);border-color:var(--orange);color:#fff}
+.sim-quick-presets button:hover{border-color:var(--orange)}
+.sim-quick-presets .sim-quick-reset{background:transparent;border-color:transparent;color:#617587;text-decoration:underline;margin-left:auto}
+.sim-quick-hint{font-size:12px;line-height:1.6;color:#8494a0;margin:14px 0 0}
+.sim-quick-table-wrap{padding:0 34px 34px}
+.sim-quick-table{border-collapse:separate;border-spacing:0;width:100%;border:1px solid #f1e3cc;border-radius:16px;overflow:hidden;table-layout:fixed}
+.sim-quick-table th{background:#fff4de;color:#53677a;text-align:left;font-size:12px;font-weight:800;padding:15px 16px}
+.sim-quick-table td{background:#fffdfa;color:var(--navy);font-size:18px;padding:23px 16px;font-weight:800;border-top:1px solid #f1e3cc}
+.sim-quick-table td:last-child strong{font-size:clamp(19px,2.5vw,28px);color:#d78200}
+.sim-quick-legal{font-size:12px;color:#6b7b8a;line-height:1.7;margin:17px 0}
+.sim-quick-cta{width:100%;min-height:51px}
+.sim-quick-error{color:#b12929;font-size:13px;margin:10px 0}
+.sim-quick-error[hidden]{display:none}
+@media(max-width:700px){
+ .exp-photo-trio{aspect-ratio:1.55/1;gap:6px;padding:6px;border-radius:18px}
+ .exp-photo-trio img{border-radius:10px}
+ .sim-quick-form{padding:23px 19px 16px}
+ .sim-quick-fields{grid-template-columns:1fr;gap:15px}
+ .sim-quick-table-wrap{padding:0 18px 22px}
+ .sim-quick-table th{font-size:10px;padding:12px 8px}
+ .sim-quick-table td{font-size:13px;padding:16px 8px}
+ .sim-quick-table td:last-child strong{font-size:15px}
+ .sim-quick-presets button{padding:8px 11px;min-height:38px}
+ .sim-quick-presets .sim-quick-reset{margin-left:0}
+}
+
+/* v14 — simulador enxuto, com o mesmo conceito visual da LP de referência */
+.exp-simulator-reference{background:linear-gradient(180deg,#fff5dc 0%,#fff1d5 100%)}
+.exp-simulator-reference .section-heading{max-width:760px;margin:0 auto 34px}
+.sim-reference-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:stretch;max-width:1110px;margin:0 auto}
+.sim-reference-form{min-width:0;background:#fff;border-radius:24px;padding:32px;border:1px solid #f3e5cb;box-shadow:0 10px 30px rgba(16,43,69,.045)}
+.sim-reference-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.sim-reference-form .sim-field{font-size:13px;gap:8px}
+.sim-reference-form .sim-field input{height:56px;background:#e7f8fc;border:1px solid #c8e7ed;font-size:18px;color:var(--navy);font-weight:800}
+.sim-reference-form .sim-field input:focus{background:#fff;border-color:#47b4ce}
+.sim-reference-form .sim-field small{font-size:11px;font-weight:500;color:#63808b;line-height:1.45}
+.sim-reference-form .sim-fixed-cost{align-self:stretch}
+.sim-reference-form .sim-fixed-cost output{min-height:56px;display:flex;align-items:center;background:#fff4d8;border:1px solid #f0dcab;border-radius:12px;padding:8px 14px;color:var(--navy);font-size:17px;font-weight:900}
+.sim-reference-footnote{color:#748896;font-size:11px;line-height:1.6;margin:22px 0 0}
+.sim-reference-error{font-size:12px;color:#a12e2e;margin:14px 0 0}
+.sim-reference-error[hidden]{display:none}
+.sim-reference-results{min-width:0;border-radius:24px;padding:32px;background:#63438a;color:white;display:flex;flex-direction:column;gap:28px}
+.sim-result{display:flex;flex-direction:column;gap:7px}
+.sim-result>span{font-size:13px;font-weight:700;color:#eee4fb}
+.sim-result>strong{font-size:clamp(26px,3.1vw,38px);line-height:1.13;font-weight:900;letter-spacing:-.035em}
+.sim-result-revenue{color:#fff0ad}
+.sim-result-cost{color:#ffd18e}
+.sim-result-profit{color:#abffbf}
+.sim-result-disclaimer{font-size:11px;line-height:1.6;color:#e8dff0;margin:auto 0 0;padding-top:18px;border-top:1px solid #ffffff35}
+.sim-reference-action{text-align:center;margin-top:26px}
+@media(max-width:900px){.sim-reference-grid{grid-template-columns:1fr}.sim-reference-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.sim-result>strong{font-size:clamp(20px,3vw,30px)}.sim-result-disclaimer{grid-column:1/-1;margin:0}}
+@media(max-width:700px){.sim-reference-form,.sim-reference-results{padding:23px}.sim-reference-inputs{gap:18px 13px}.sim-reference-form .sim-field input,.sim-reference-form .sim-fixed-cost output{height:52px;font-size:16px}.sim-reference-results{grid-template-columns:1fr;gap:19px}.sim-result-disclaimer{grid-column:auto}.sim-result>strong{font-size:clamp(25px,7.6vw,35px)}.sim-reference-action .btn{width:100%}}
+@media(max-width:410px){.sim-reference-inputs{grid-template-columns:1fr}.sim-reference-results{gap:20px}}
+
+.sim-result-profit.is-negative{color:#ffb1b1}
