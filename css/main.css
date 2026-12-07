@@ -221,3 +221,64 @@ p{color:var(--slate)}
 @media (max-width:700px) {
   .site-footer .footer-inner { min-height: 120px; padding-top: 24px; padding-bottom: 24px; }
 }
+
+
+/* v15 — ajustes de apresentação aprovados (não modifica cálculo ou formulário) */
+@media(min-width:901px){
+  .site-header,.header-inner{min-height:96px}
+  .site-header .brand{width:245px}
+  .site-nav{gap:17px}
+  .site-nav .nav-cta{margin-left:3px;padding-inline:17px}
+}
+@media(min-width:901px) and (max-width:1110px){
+  .site-header .brand{width:215px}
+  .site-nav{gap:12px}
+  .site-nav>a:not(.btn){font-size:11px}
+}
+@media(min-width:431px) and (max-width:900px){.site-header .brand{width:203px}}
+@media(max-width:430px){.site-header .brand{width:184px}}
+.math-announcement.math-announcement-2027{
+  display:grid;grid-template-columns:220px minmax(0,1fr) 95px;align-items:center;gap:28px;
+  width:100%;max-width:none;min-height:192px;margin-top:34px;padding:29px 36px;
+  background:linear-gradient(105deg,#fffcf5 0%,#fff0c8 52%,#ffce73 100%);
+  border:2px solid #ffd37b;border-radius:28px;
+  box-shadow:0 18px 45px rgba(4,25,38,.21)
+}
+.math-announcement-2027 .math-announcement-year{
+  color:#12334c;line-height:.95;font-size:clamp(54px,6vw,86px);font-weight:900;letter-spacing:-.075em;
+  white-space:nowrap
+}
+.math-announcement-2027 .math-announcement-year span{vertical-align:top;display:inline-block;font-size:28px;color:#e38a00;margin:4px 0 0 4px}
+.math-announcement-2027 .math-announcement-copy{gap:8px}
+.math-announcement-2027 .math-announcement-kicker{font-size:12px;letter-spacing:.12em}
+.math-announcement-2027 .math-announcement-copy strong{font-size:clamp(26px,3vw,44px);line-height:1.1}
+.math-announcement-2027 .math-announcement-copy p{margin:0;color:#654f39;font-size:14px;line-height:1.5}
+.math-announcement-2027 .math-announcement-icon{width:80px;height:80px;transform:rotate(7deg)}
+.differential-image.tinted-green{background:linear-gradient(150deg,#f5faf4,#fffdf8)}
+.differential-image.tinted-green img{width:90%;max-width:580px;object-fit:contain;padding:15px;filter:drop-shadow(0 8px 12px rgba(27,65,40,.08))}
+.differential-image.materials-gallery{background:#fffcf4}
+.materials-gallery .materials-book img{transform:none;object-fit:contain;padding:6px 10px}
+.materials-gallery .materials-game img{object-fit:contain;padding:8px;background:#fffaf0}
+.differential-image.photo img{filter:saturate(1.08) contrast(1.03)}
+.units-carousel .unit-slide img{filter:saturate(1.07) contrast(1.025)}
+@media(max-width:850px){
+ .math-announcement.math-announcement-2027{grid-template-columns:140px 1fr;gap:20px;min-height:160px;padding:24px}
+ .math-announcement-2027 .math-announcement-year{font-size:61px}
+ .math-announcement-2027 .math-announcement-icon{display:none}
+}
+@media(max-width:520px){
+ .math-announcement.math-announcement-2027{grid-template-columns:1fr;gap:11px;min-height:0;padding:21px 23px}
+ .math-announcement-2027 .math-announcement-year{font-size:52px}
+ .math-announcement-2027 .math-announcement-copy strong{font-size:clamp(25px,7vw,34px)}
+ .math-announcement-2027 .math-announcement-kicker{font-size:10px}
+ .math-announcement-2027 .math-announcement-copy p{font-size:12px}
+}
+/* Depoimento compacto: uma única faixa, sem aumentar demais o percurso até o formulário */
+.franchise-testimonial{padding:66px 0;background:#f8fbf9;border-top:1px solid #edf2eb;border-bottom:1px solid #edf2eb}
+.franchise-testimonial-layout{display:grid;grid-template-columns:.88fr 1.12fr;align-items:center;gap:42px}
+.franchise-testimonial-copy h2{font-size:clamp(29px,3vw,46px);line-height:1.08;margin:17px 0 17px;max-width:480px}
+.franchise-testimonial-copy p{font-size:15px;line-height:1.7;max-width:440px;margin:0 0 17px}
+.franchise-testimonial-link{font-size:13px;font-weight:800;color:#c87900;text-decoration:underline;text-underline-offset:5px}
+.franchise-testimonial-media{position:relative;width:100%;aspect-ratio:16/9;border-radius:21px;overflow:hidden;background:#102b45;box-shadow:0 12px 30px rgba(16,43,69,.12)}
+.franchise-testimonial-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:750px){.franchise-testimonial{padding:54px 0}.franchise-testimonial-layout{grid-template-columns:1fr;gap:24px}.franchise-testimonial-copy h2{margin-top:13px;font-size:32px}.franchise-testimonial-copy p{font-size:14px}}

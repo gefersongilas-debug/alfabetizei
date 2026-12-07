@@ -146,3 +146,11 @@
 @media(max-width:410px){.sim-reference-inputs{grid-template-columns:1fr}.sim-reference-results{gap:20px}}
 
 .sim-result-profit.is-negative{color:#ffb1b1}
+
+
+/* v15 — foto real da recepção de Lages, sem montagem de imagens */
+.exp-photo.exp-photo-lages{position:relative;aspect-ratio:1.23/1;margin:0;border-radius:29px;background:#e7f1eb;box-shadow:0 18px 45px rgba(10,35,39,.14)}
+.exp-photo-lages img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 39%;filter:saturate(1.08) contrast(1.02)}
+.exp-photo-lages figcaption{position:absolute;bottom:14px;left:15px;max-width:calc(100% - 30px);padding:9px 12px;background:rgba(255,253,247,.94);border-radius:9px;color:#19374a;font-weight:800;font-size:12px}
+.exp-cycle-images img{object-fit:contain;background:#fffef9}
+@media(max-width:700px){.exp-photo.exp-photo-lages{aspect-ratio:1.16/1}.exp-photo-lages img{object-position:center 36%}}
