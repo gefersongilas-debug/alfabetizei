@@ -188,8 +188,76 @@
       if(!wasOpen){item.classList.add('is-open');btn.setAttribute('aria-expanded','true');panel.removeAttribute('inert');}
     });
   });
+  // Telefone Brasil: extrai +55/0055 antes da máscara nacional; preserva DDD 55.
+  // Sem prefixo explícito, 55 só é DDI quando há 12/13 dígitos no total.
+  const readBrazilPhone=value=>{
+    const raw=String(value||'').trim();
+    let digits=raw.replace(/\D/g,'');
+    let removed=0;
+    let unsupportedCountry=false;
+    if(raw.startsWith('+')){
+      if(digits.startsWith('55')){digits=digits.slice(2);removed=2;}
+      else unsupportedCountry=true;
+    }else if(digits.startsWith('0055')){
+      digits=digits.slice(4);removed=4;
+    }else if(digits.startsWith('55')&&digits.length>=12){
+      digits=digits.slice(2);removed=2;
+    }
+    return {digits,removed,unsupportedCountry,tooLong:digits.length>11};
+  };
+  const isValidBrazilPhone=digits=>{
+    // DDD de dois dígitos, seguido do número de 8 ou 9 dígitos.
+    return /^(?:[1-9]\d)[2-9]\d{7,8}$/.test(digits);
+  };
+  const maskBrazilPhone=digits=>{
+    const d=digits.slice(0,11);
+    if(d.length<=2)return d.length===2?`(${d}) `:d;
+    const prefix=`(${d.slice(0,2)}) `;
+    const number=d.slice(2);
+    if(number.length<=4)return prefix+number;
+    const split=d.length===11?5:4;
+    return `${prefix}${number.slice(0,split)}-${number.slice(split)}`;
+  };
   const tel=document.getElementById('telefone');
-  if(tel){tel.addEventListener('input',()=>{const digits=tel.value.replace(/\D/g,'').slice(0,11);let formatted=digits;if(digits.length>2){formatted=`(${digits.slice(0,2)}) ${digits.slice(2)}`;}if(digits.length>7){const cut=digits.length===11?7:6;formatted=`(${digits.slice(0,2)}) ${digits.slice(2,cut)}-${digits.slice(cut)}`;}tel.value=formatted;});}
+  const syncPhoneField=()=>{
+    if(!tel)return {digits:'',unsupportedCountry:false,tooLong:false};
+    const original=tel.value;
+    const parsed=readBrazilPhone(original);
+    // Não remover dígitos em casos inválidos: a pessoa pode revisar a entrada.
+    if(parsed.unsupportedCountry||parsed.tooLong){
+      tel.setCustomValidity(parsed.unsupportedCountry?'Use o código do Brasil (+55).':'Confira o DDD e o número do telefone.');
+      return parsed;
+    }
+    tel.setCustomValidity('');
+    const caret=tel.selectionStart;
+    const countToCaret=caret===null?null:(original.slice(0,caret).match(/\d/g)||[]).length;
+    const nationalCaret=countToCaret===null?null:Math.max(0,countToCaret-parsed.removed);
+    const formatted=maskBrazilPhone(parsed.digits);
+    if(tel.value!==formatted){
+      tel.value=formatted;
+      if(caret!==null&&document.activeElement===tel){
+        let newCaret=formatted.length;
+        if(nationalCaret===0)newCaret=0;
+        else if(nationalCaret!==null){
+          let digitsSeen=0;
+          for(let i=0;i<formatted.length;i++){
+            if(/\d/.test(formatted[i]))digitsSeen++;
+            if(digitsSeen>=nationalCaret){newCaret=i+1;break;}
+          }
+        }
+        tel.setSelectionRange(newCaret,newCaret);
+      }
+    }
+    return parsed;
+  };
+  if(tel){
+    tel.addEventListener('input',syncPhoneField);
+    tel.addEventListener('change',syncPhoneField);
+    tel.addEventListener('blur',syncPhoneField);
+    // Alguns gerenciadores/autofill não emitem input: validação e submit também normalizam.
+    window.addEventListener('pageshow',syncPhoneField);
+    syncPhoneField();
+  }
   // Integração do formulário Alfabetizei com o cenário Make.
   // Não envie PII (nome, email, telefone) ao dataLayer do Google Tag Manager.
   const form=document.getElementById('lead-form');
@@ -270,7 +338,13 @@
       controls.forEach(el=>{
         if(el.tagName==='INPUT'&&el.type==='text')el.value=el.value.trim();
         if(el.tagName==='INPUT'&&el.type==='email')el.value=el.value.trim();
-        const valid=el.checkValidity()&&(el!==tel||el.value.replace(/\D/g,'').length>=10);
+        if(el===tel){
+          const phone=syncPhoneField();
+          if(!phone.unsupportedCountry&&!phone.tooLong){
+            tel.setCustomValidity(isValidBrazilPhone(phone.digits)?'':'Informe o DDD e um telefone brasileiro válido.');
+          }
+        }
+        const valid=el.checkValidity();
         if(!valid){el.setAttribute('aria-invalid','true');if(!firstInvalid)firstInvalid=el;}
         else el.removeAttribute('aria-invalid');
       });
@@ -284,13 +358,16 @@
     const makePayload=()=>{
       const payload=Object.fromEntries(new FormData(form).entries());
       const timestamp=new Date().toISOString();
-      const digits=String(payload.telefone||'').replace(/\D/g,'');
+      // Consistente com o input: telefone nacional + DDD, sem misturar o DDI 55.
+      const nationalPhone=readBrazilPhone(payload.telefone);
+      const digits=nationalPhone.digits;
+      payload.telefone=maskBrazilPhone(digits);
       const uuid=(window.crypto&&typeof window.crypto.randomUUID==='function')
         ?window.crypto.randomUUID():`lead-${Date.now()}-${Math.random().toString(36).slice(2,10)}`;
       return {
         ...payload,
         telefone_limpo:digits,
-        telefone_e164:digits.length>=10&&digits.length<=11?`+55${digits}`:'',
+        telefone_e164:isValidBrazilPhone(digits)?`+55${digits}`:'',
         site_name:'Alfabetizei',
         site_slug:'alfabetizei',
         origem:'lp_alfabetizei',

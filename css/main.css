@@ -282,3 +282,12 @@ p{color:var(--slate)}
 .franchise-testimonial-media{position:relative;width:100%;aspect-ratio:16/9;border-radius:21px;overflow:hidden;background:#102b45;box-shadow:0 12px 30px rgba(16,43,69,.12)}
 .franchise-testimonial-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:750px){.franchise-testimonial{padding:54px 0}.franchise-testimonial-layout{grid-template-columns:1fr;gap:24px}.franchise-testimonial-copy h2{margin-top:13px;font-size:32px}.franchise-testimonial-copy p{font-size:14px}}
+
+
+/* Telefone: DDI Brasil fixo, DDD e número em campo único (identificador telefone mantido). */
+.form-field .phone-field{display:flex;align-items:stretch;gap:0;min-width:0;width:100%;border:1px solid #e8ddcb;border-radius:12px;background:#fffdf9;overflow:hidden;box-shadow:0 1px 2px #17334d06}
+.form-field .phone-country-code{display:flex;align-items:center;justify-content:center;min-width:54px;padding:0 12px;border-right:1px solid #e8ddcb;color:var(--navy);background:#fff8eb;font-size:13px;font-weight:800;white-space:nowrap}
+.form-field .phone-field input{flex:1;min-width:0;width:100%;height:47px;border:0;border-radius:0;background:transparent;box-shadow:none;outline:none;outline-offset:0}
+.form-field .phone-field:focus-within{border-color:var(--orange);outline:2px solid #f39a0a25}
+.form-field .phone-field:has(input[aria-invalid='true']){border-color:#d73e43}
+.form-field .phone-field input:focus{border:0;outline:none}
